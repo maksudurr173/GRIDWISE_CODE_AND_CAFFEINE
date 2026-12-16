@@ -1,0 +1,76 @@
+:root {
+  /* Core dark-teal obsidian palette */
+  --gw-bg-base: #05080a;
+  --gw-bg-elevated: #080b0d;
+  --gw-bg-radial-teal: rgba(32, 230, 207, 0.085);
+
+  /* 3-level glass surfaces */
+  --gw-surface-1: rgba(14, 24, 26, 0.54);
+  --gw-surface-1-end: rgba(7, 11, 13, 0.76);
+  --gw-surface-2: rgba(18, 30, 32, 0.66);
+  --gw-surface-2-end: rgba(9, 14, 16, 0.84);
+  --gw-surface-3: rgba(16, 27, 30, 0.86);
+
+  /* Solid fallback surfaces (when backdrop-filter is unsupported) */
+  --gw-surface-fallback-1: #0c1416;
+  --gw-surface-fallback-2: #101b1e;
+  --gw-surface-fallback-3: #142226;
+
+  /* Borders & specular highlights */
+  --gw-border: rgba(255, 255, 255, 0.085);
+  --gw-border-top: rgba(255, 255, 255, 0.16);
+  --gw-border-active: rgba(32, 230, 207, 0.48);
+  --gw-border-warning: rgba(245, 166, 35, 0.45);
+  --gw-border-danger: rgba(255, 92, 108, 0.45);
+
+  /* Brand & semantic accents */
+  --gw-accent: #20e6cf;
+  --gw-accent-secondary: #00bfaf;
+  --gw-accent-mint: #5cffe0;
+  --gw-accent-violet: #7c8cff;
+  --gw-warning: #f5a623;
+  --gw-danger: #ff5c6c;
+
+  /* Text hierarchy (WCAG AA compliant on glass) */
+  --gw-text-primary: #f0f5f4;
+  --gw-text-secondary: #8ea3a1;
+  --gw-text-muted: #647776;
+  --gw-text-disabled: #4a5857;
+
+  /* Radii */
+  --gw-radius-sm: 10px;
+  --gw-radius-md: 14px;
+  --gw-radius-lg: 20px;
+  --gw-radius-xl: 26px;
+
+  /* Glass blur tiers */
+  --gw-blur-1: 24px;
+  --gw-blur-2: 16px;
+  --gw-blur-3: 28px;
+
+  /* Elevation & glow */
+  --gw-shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --gw-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --gw-glow-teal: 0 0 24px rgba(32, 230, 207, 0.22);
+  --gw-glow-teal-strong: 0 0 32px rgba(32, 230, 207, 0.38);
+
+  /* Motion tokens */
+  --gw-duration-fast: 150ms;
+  --gw-duration-base: 250ms;
+  --gw-duration-slow: 400ms;
+  --gw-duration-hero: 700ms;
+  --gw-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gw-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optional high-contrast light/dim override if user toggles theme */
+html:not(.dark) {
+  --gw-bg-base: #0a1216;
+  --gw-bg-elevated: #0f1a1f;
+  --gw-surface-1: rgba(20, 34, 38, 0.68);
+  --gw-surface-1-end: rgba(12, 20, 24, 0.84);
+  --gw-surface-2: rgba(24, 40, 45, 0.78);
+  --gw-surface-2-end: rgba(14, 24, 28, 0.9);
+  --gw-border: rgba(255, 255, 255, 0.12);
+  --gw-text-secondary: #a4b8b6;
+}

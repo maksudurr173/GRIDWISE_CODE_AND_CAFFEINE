@@ -1,0 +1,261 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: var(--gw-bg-base);
+    color: var(--gw-text-primary);
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply antialiased selection:bg-[#20E6CF]/30 selection:text-[#F0F5F4];
+    background-image:
+      radial-gradient(ellipse 65% 55% at 50% 42%, var(--gw-bg-radial-teal), transparent 72%),
+      radial-gradient(ellipse 40% 35% at 88% 18%, rgba(32, 230, 207, 0.06), transparent 65%),
+      linear-gradient(180deg, #06090c 0%, #05080a 100%);
+    background-attachment: fixed;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--gw-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Level 1: Hero floating glass panels */
+  .gw-glass-1 {
+    background: linear-gradient(135deg, var(--gw-surface-1) 0%, var(--gw-surface-1-end) 100%);
+    border: 1px solid var(--gw-border);
+    border-top-color: var(--gw-border-top);
+    box-shadow: var(--gw-shadow-panel);
+    border-radius: var(--gw-radius-xl);
+    backdrop-filter: blur(var(--gw-blur-1)) saturate(130%);
+    -webkit-backdrop-filter: blur(var(--gw-blur-1)) saturate(130%);
+    position: relative;
+    transition:
+      border-color var(--gw-duration-base) var(--gw-ease-out),
+      box-shadow var(--gw-duration-base) var(--gw-ease-out),
+      transform var(--gw-duration-base) var(--gw-ease-out);
+  }
+
+  .gw-glass-1:hover {
+    border-color: rgba(32, 230, 207, 0.24);
+  }
+
+  /* Level 2: Secondary cards & controls */
+  .gw-glass-2 {
+    background: linear-gradient(145deg, var(--gw-surface-2) 0%, var(--gw-surface-2-end) 100%);
+    border: 1px solid var(--gw-border);
+    border-top-color: rgba(255, 255, 255, 0.13);
+    box-shadow: var(--gw-shadow-card);
+    border-radius: var(--gw-radius-lg);
+    backdrop-filter: blur(var(--gw-blur-2)) saturate(125%);
+    -webkit-backdrop-filter: blur(var(--gw-blur-2)) saturate(125%);
+    transition:
+      border-color var(--gw-duration-fast) var(--gw-ease-out),
+      background-color var(--gw-duration-fast) var(--gw-ease-out);
+  }
+
+  /* Level 3: Tooltips, dropdowns, modals, floating 3D tags */
+  .gw-glass-3 {
+    background: var(--gw-surface-3);
+    border: 1px solid rgba(32, 230, 207, 0.32);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), var(--gw-glow-teal);
+    border-radius: var(--gw-radius-md);
+    backdrop-filter: blur(var(--gw-blur-3)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--gw-blur-3)) saturate(140%);
+  }
+
+  /* Subtle internal teal mist (matches Energy Flow & right-hand panel in reference) */
+  .gw-teal-mist::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 70% 55% at 88% 12%,
+      rgba(32, 230, 207, 0.14),
+      transparent 70%
+    );
+  }
+
+  /* Glass input */
+  .gw-input {
+    background: rgba(8, 14, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--gw-text-primary);
+    border-radius: var(--gw-radius-sm);
+    transition:
+      border-color var(--gw-duration-fast) var(--gw-ease-out),
+      box-shadow var(--gw-duration-fast) var(--gw-ease-out);
+  }
+
+  .gw-input:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .gw-input:focus {
+    outline: none;
+    border-color: var(--gw-accent);
+    box-shadow: 0 0 0 3px rgba(32, 230, 207, 0.18);
+  }
+
+  /* Primary teal button */
+  .gw-btn-primary {
+    background: linear-gradient(135deg, #20e6cf 0%, #00bfaf 100%);
+    color: #041312;
+    font-weight: 600;
+    border-radius: var(--gw-radius-md);
+    box-shadow: 0 6px 22px rgba(32, 230, 207, 0.28);
+    transition:
+      transform var(--gw-duration-fast) var(--gw-ease-out),
+      box-shadow var(--gw-duration-fast) var(--gw-ease-out),
+      filter var(--gw-duration-fast) var(--gw-ease-out);
+  }
+
+  .gw-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 28px rgba(32, 230, 207, 0.42);
+    transform: translateY(-1px);
+  }
+
+  .gw-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* Secondary glass button */
+  .gw-btn-glass {
+    background: rgba(18, 30, 32, 0.62);
+    border: 1px solid var(--gw-border);
+    color: var(--gw-text-primary);
+    border-radius: var(--gw-radius-md);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+      border-color var(--gw-duration-fast) var(--gw-ease-out),
+      background-color var(--gw-duration-fast) var(--gw-ease-out),
+      transform var(--gw-duration-fast) var(--gw-ease-out);
+  }
+
+  .gw-btn-glass:hover:not(:disabled) {
+    border-color: var(--gw-border-active);
+    background: rgba(24, 42, 44, 0.78);
+  }
+
+  .gw-btn-glass:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Dotted progress bar track (matches reference right panel) */
+  .gw-dotted-track {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  /* Subtle hex/dot backdrop grid for network panel */
+  .gw-dot-grid {
+    background-image: radial-gradient(rgba(32, 230, 207, 0.16) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}
+
+/* Solid fallback for browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gw-glass-1 {
+    background: var(--gw-surface-fallback-1);
+  }
+  .gw-glass-2 {
+    background: var(--gw-surface-fallback-2);
+  }
+  .gw-glass-3 {
+    background: var(--gw-surface-fallback-3);
+  }
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 10, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 163, 161, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(32, 230, 207, 0.45);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Pointer-tracked specular sheen (Section 6.1) */
+.gw-specular-sheen {
+  contain: layout paint;
+  --mx: 50%;
+  --my: 0%;
+}
+
+.gw-specular-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(92, 255, 224, 0.09),
+    transparent 70%
+  );
+}
+
+.gw-specular-sheen:hover::after {
+  opacity: 1;
+}
+
+/* Glass Lite fallback tier (Section 6.3) — disables backdrop-filter for low-end GPUs */
+html[data-glass-lite="true"] .gw-glass-1,
+html[data-glass-lite="true"] .gw-glass-2,
+html[data-glass-lite="true"] .gw-glass-3,
+html[data-glass-lite="true"] .gw-btn-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass-lite="true"] .gw-glass-1 {
+  background: linear-gradient(135deg, rgba(16, 28, 31, 0.94) 0%, rgba(7, 13, 15, 0.96) 100%) !important;
+}
+
+html[data-glass-lite="true"] .gw-glass-2 {
+  background: linear-gradient(145deg, rgba(18, 30, 33, 0.95) 0%, rgba(9, 16, 18, 0.97) 100%) !important;
+}
+
+html[data-glass-lite="true"] .gw-glass-3 {
+  background: rgba(16, 28, 31, 0.98) !important;
+}
