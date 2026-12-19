@@ -1,9 +1,5 @@
 # GridWise — 3D Isometric AI-Assisted Campus Energy Optimization Platform
 
-[https://img.shields.io/badge/Backend-FastAPI%20%2B%20HiGHS%20LP-19E6D0?style=flat-square]
-[https://img.shields.io/badge/Frontend-Next.js%2014%20%2B%20TypeScript-08090C?style=flat-square]
-[https://img.shields.io/badge/3D%20Engine-Three.js%20%2F%20R3F-22D3EE?style=flat-square]
-[https://img.shields.io/badge/License-MIT-39D98A?style=flat-square]
 
 **GridWise** is an AI-assisted campus energy optimization, autonomous microgrid simulation, and decision-support platform designed for 24-hour campus electricity dispatch. It combines a **FastAPI + SciPy HiGHS Linear Programming** backend, an **independent physical and mathematical schedule verifier**, an **autonomous stochastic telemetry simulator**, and a **3D isometric Next.js operations interface**.
 
